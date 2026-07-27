@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustando a Rota - Para a Vida Toda</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração de Cores baseada na Identidade Visual (Farol / Marítimo) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#EAE8E3',      /* Bege claro da imagem */
+                            red: '#8A1C1C',     /* Vermelho escuro do texto "A ROTA" */
+                            dark: '#2D2D2D',    /* Cinza escuro do esboço do farol */
+                            light: '#F5F4F0'    /* Variação mais clara para cartões */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #EAE8E3; /* Fundo principal */
+            color: #2D2D2D; 
+            background-image: radial-gradient(#d4d2cd 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .glass-card { 
+            background: rgba(245, 244, 240, 0.85); 
+            backdrop-filter: blur(8px); 
+            border: 1px solid rgba(138, 28, 28, 0.1); 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Esconde elementos que usam a classe 'hidden' corretamente */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-brand-red selection:text-white">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 glass-card border-b border-brand-red/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="compass" class="text-brand-red w-6 h-6"></i>
+                <span class="font-bold text-lg tracking-wide uppercase text-brand-dark">CG Guarulhos</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold text-brand-dark/70">
+                <a href="#identidade" class="hover:text-brand-red transition-colors">Identidade</a>
+                <a href="#pessoas" class="hover:text-brand-red transition-colors">Pessoas</a>
+                <a href="#planeamento" class="hover:text-brand-red transition-colors">Planeamento</a>
+                <a href="#aplicacoes" class="text-brand-red hover:text-brand-red/80 transition-colors">Ferramentas Práticas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secção Hero com a Identidade Visual -->
+    <header class="relative flex flex-col items-center justify-center text-center pt-32 pb-20 px-6">
+        <!-- Imagem da Identidade Visual (se estiver na mesma pasta, será carregada aqui) -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <!-- A classe mix-blend-multiply ajuda a fundir imagens com fundo claro no fundo da página -->
+            <img src="image_923b80.png" alt="Ajustando a Rota - Farol" class="w-full h-auto object-contain mix-blend-multiply" onerror="this.style.display='none'">
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-brand-dark uppercase" id="hero-title">
+            Ajustando a <span class="text-brand-red">Rota</span>
+        </h1>
+        <p class="text-lg md:text-xl text-brand-dark/80 max-w-2xl font-light mb-10 leading-relaxed">
+            Isto não é apenas um evento de julho. É um alinhamento definitivo para a sua vida. Saia do ativismo ineficiente e construa o seu propósito em Cristo.
+        </p>
+        <a href="#identidade" class="px-8 py-4 bg-brand-red hover:bg-brand-red/90 text-white font-bold rounded-full transition-all duration-300 shadow-lg shadow-brand-red/30 flex items-center gap-2">
+            Iniciar Jornada <i data-lucide="arrow-down" class="w-5 h-5"></i>
+        </a>
+    </header>
+
+    <!-- Conteúdo Principal - As 3 Áreas -->
+    <main class="flex-grow max-w-5xl mx-auto px-6 py-16 space-y-24">
+        
+        <!-- 1. Identidade e Propósito -->
+        <section id="identidade" class="glass-card p-8 md:p-12 rounded-[2rem] relative overflow-hidden flex flex-col md:flex-row gap-10 items-center">
+            <div class="absolute top-0 left-0 w-2 h-full bg-brand-red"></div>
+            <div class="flex-1 space-y-6">
+                <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center">
+                    <i data-lucide="fingerprint" class="w-7 h-7 text-brand-red"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-serif">1. Identidade & Propósito</h2>
+                <p class="text-brand-dark/80 leading-relaxed text-lg">
+                    A jornada espiritual não é estática. Em 1 João 2, vemos os três níveis de maturidade: 
+                    <strong class="text-brand-red">Filhinhos</strong> (precisam da revelação da paternidade e do perdão), 
+                    <strong class="text-brand-red">Jovens</strong> (desenvolvem a força espiritual ao vencer provações) e 
+                    <strong class="text-brand-red">Pais</strong> (têm intimidade profunda com Deus e geram herança espiritual).
+                </p>
+            </div>
+            <div class="flex-1 bg-white/50 p-8 rounded-2xl border border-brand-red/10 relative">
+                <i data-lucide="quote" class="absolute top-6 left-6 w-12 h-12 text-brand-red/10"></i>
+                <blockquote class="text-xl md:text-2xl font-medium italic text-brand-dark relative z-10 pt-4 font-serif">
+                    "O maior esforço do inimigo das nossas almas é manter uma igreja estéril. Deus não o chamou para ser apenas um beneficiário da salvação, mas um construtor de vidas."
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- 2. O Fator Pessoas -->
+        <section id="pessoas" class="glass-card p-8 md:p-12 rounded-[2rem] relative overflow-hidden flex flex-col md:flex-row-reverse gap-10 items-center">
+            <div class="absolute top-0 right-0 w-2 h-full bg-brand-dark"></div>
+            <div class="flex-1 space-y-6">
+                <div class="w-14 h-14 bg-brand-dark/10 rounded-2xl flex items-center justify-center">
+                    <i data-lucide="users" class="w-7 h-7 text-brand-dark"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-serif">2. O Fator Pessoas</h2>
+                <p class="text-brand-dark/80 leading-relaxed text-lg">
+                    Como as pessoas se sentem quando andam consigo? O seu comportamento revela a sua maturidade. Pode ser alguém que 
+                    <strong class="text-red-700">estressa</strong> (causa tensão e sobrecarga), alguém que 
+                    <strong class="text-amber-600">encoraja</strong> (impulsiona na fé) ou alguém que 
+                    <strong class="text-emerald-700">edifica</strong> (ajuda a construir bases sólidas na Palavra).
+                </p>
+            </div>
+            <div class="flex-1 bg-white/50 p-8 rounded-2xl border border-brand-dark/10 relative">
+                <i data-lucide="quote" class="absolute top-6 left-6 w-12 h-12 text-brand-dark/10"></i>
+                <blockquote class="text-xl md:text-2xl font-medium italic text-brand-dark relative z-10 pt-4 font-serif">
+                    "Uma igreja forte nos relacionamentos não pára apenas no encorajamento. Ela avança para o ensino e a edificação mútua."
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- 3. Planeamento -->
+        <section id="planeamento" class="glass-card p-8 md:p-12 rounded-[2rem] relative overflow-hidden flex flex-col md:flex-row gap-10 items-center">
+            <div class="absolute top-0 left-0 w-2 h-full bg-amber-600"></div>
+            <div class="flex-1 space-y-6">
+                <div class="w-14 h-14 bg-amber-600/10 rounded-2xl flex items-center justify-center">
+                    <i data-lucide="map" class="w-7 h-7 text-amber-600"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-serif">3. Planeamento e Variáveis</h2>
+                <p class="text-brand-dark/80 leading-relaxed text-lg">
+                    Olhando para a vida de Daniel na Babilónia, vemos que o sucesso não veio apenas de um milagre. Ele soube gerir variáveis críticas com sabedoria e bom senso: o <strong>Tempo</strong>, as <strong>Pessoas certas</strong>, e o <strong>Método divino</strong>.
+                </p>
+            </div>
+            <div class="flex-1 bg-white/50 p-8 rounded-2xl border border-amber-600/10 relative">
+                <i data-lucide="quote" class="absolute top-6 left-6 w-12 h-12 text-amber-600/10"></i>
+                <blockquote class="text-xl md:text-2xl font-medium italic text-brand-dark relative z-10 pt-4 font-serif">
+                    "Quando fazemos a coisa certa, do jeito certo, no tempo certo, com as pessoas certas e no modo certo, todos são abençoados."
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Divisor -->
+        <div class="h-px w-full bg-brand-dark/10 my-20"></div>
+
+        <!-- APLICAÇÕES INTERATIVAS (Vanilla JS) -->
+        <section id="aplicacoes" class="space-y-16">
+            <div class="text-center space-y-4">
+                <h2 class="text-4xl md:text-5xl font-black text-brand-dark font-serif">Ferramentas Práticas</h2>
+                <p class="text-brand-dark/70 text-lg">Aplique a mensagem à sua vida com estas duas ferramentas.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                
+                <!-- APP 1: Teste de Maturidade Cristã -->
+                <div class="glass-card p-8 md:p-10 rounded-[2rem] border-t-4 border-t-brand-red flex flex-col h-full bg-brand-light">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="p-2 bg-brand-red/10 rounded-lg"><i data-lucide="activity" class="text-brand-red"></i></div>
+                        <h3 class="text-2xl font-bold text-brand-dark">Medidor de Maturidade</h3>
+                    </div>
+                    
+                    <div id="quiz-container" class="flex-grow flex flex-col justify-center">
+                        <!-- Conteúdo gerado via JS -->
+                    </div>
+                </div>
+
+                <!-- APP 2: Matriz de Planeamento de Rota -->
+                <div class="glass-card p-8 md:p-10 rounded-[2rem] border-t-4 border-t-brand-dark flex flex-col h-full bg-brand-light">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="p-2 bg-brand-dark/10 rounded-lg"><i data-lucide="target" class="text-brand-dark"></i></div>
+                        <h3 class="text-2xl font-bold text-brand-dark">Matriz de Planeamento (Daniel)</h3>
+                    </div>
+                    <p class="text-sm text-brand-dark/60 mb-6" id="form-desc">Preencha os campos para sair da estagnação e gerar uma ação focada na Palavra:</p>
+                    
+                    <div class="flex-grow">
+                        <form id="planning-form" class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-brand-red uppercase ml-1 mb-1 block">O Quê?</label>
+                                <input type="text" id="input-oque" placeholder="Qual é a ação ou necessidade real?" class="w-full bg-white border border-brand-dark/20 p-4 rounded-xl text-brand-dark focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all" required>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-brand-red uppercase ml-1 mb-1 block">Por Quê?</label>
+                                <input type="text" id="input-porque" placeholder="Qual a recompensa / como glorifica a Deus?" class="w-full bg-white border border-brand-dark/20 p-4 rounded-xl text-brand-dark focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-bold text-brand-red uppercase ml-1 mb-1 block">Como?</label>
+                                    <input type="text" id="input-como" placeholder="O método bíblico" class="w-full bg-white border border-brand-dark/20 p-4 rounded-xl text-brand-dark focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all" required>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-brand-red uppercase ml-1 mb-1 block">Quando?</label>
+                                    <input type="text" id="input-quando" placeholder="O tempo certo" class="w-full bg-white border border-brand-dark/20 p-4 rounded-xl text-brand-dark focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-brand-red uppercase ml-1 mb-1 block">Quem?</label>
+                                <input type="text" id="input-quem" placeholder="Pessoas-chave, aliados, liderança" class="w-full bg-white border border-brand-dark/20 p-4 rounded-xl text-brand-dark focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all" required>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-brand-dark hover:bg-brand-red text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg mt-4 flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> Traçar a Rota
+                            </button>
+                        </form>
+
+                        <!-- Resumo do Plano (Escondido inicialmente) -->
+                        <div id="planning-result" class="hidden fade-in bg-white border border-brand-red/30 rounded-xl p-6 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-brand-red"></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <h4 class="font-bold text-brand-dark text-lg">Plano de Ação Definido</h4>
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200">Pronto</span>
+                            </div>
+                            
+                            <ul class="space-y-4 text-sm mb-8" id="planning-list">
+                                <!-- Preenchido via JS -->
+                            </ul>
+
+                            <button id="btn-reset-plan" class="w-full py-3 bg-brand-dark/10 hover:bg-brand-dark/20 text-brand-dark rounded-xl transition-colors font-medium text-sm">
+                                Criar Novo Planeamento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé e Botão de Partilha -->
+    <footer class="mt-20 py-10 border-t border-brand-dark/10 text-center relative z-10 bg-brand-light">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
+            
+            <!-- Botão de Partilha Nativo (Funciona bem em telemóveis) -->
+            <button id="share-btn" class="mb-8 px-6 py-3 bg-white border border-brand-dark/20 text-brand-dark rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2 font-medium">
+                <i data-lucide="share-2" class="w-4 h-4"></i> Partilhar este Estudo
+            </button>
+
+            <i data-lucide="book-open" class="w-8 h-8 text-brand-red mx-auto mb-4 opacity-50"></i>
+            <p class="text-brand-dark/60 text-sm mb-2 font-medium italic font-serif">
+                "O coração do homem planeia o seu caminho, mas o Senhor lhe dirige os passos."
+            </p>
+            <p class="text-brand-dark/40 text-xs uppercase tracking-widest mt-6 font-bold">
+                Criado para aplicar a visão da Comunidade da Graça - Guarulhos
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Lógica (JavaScript Puro) e Ícones -->
+    <script>
+        // Inicializar os ícones
+        lucide.createIcons();
+
+        /* =========================================
+           APP 1: TESTE DE MATURIDADE (Vanilla JS)
+           ========================================= */
+        const quizQuestions = [
+            { 
+                q: 'Como reage habitualmente diante de uma falha ou pecado?', 
+                options: [
+                    { t: 'Sinto muita culpa, izolo-me e fujo da comunhão.', v: 1 }, 
+                    { t: 'Luto contra o erro, peço perdão a Deus e procuro melhorar.', v: 2 }, 
+                    { t: 'Trato o pecado rápido na cruz, arrependo-me e utilizo a experiência para ajudar outros.', v: 3 }
+                ] 
+            },
+            { 
+                q: 'Qual é o seu principal foco nas interações na igreja?', 
+                options: [
+                    { t: 'Espero que as pessoas me contactem e cuidem das minhas necessidades.', v: 1 }, 
+                    { t: 'Gosto do ambiente, sou simpático e procuro não causar divisões.', v: 2 }, 
+                    { t: 'Procuro intencionalmente discipular e ajudar as pessoas a crescer na Palavra.', v: 3 }
+                ] 
+            },
+            { 
+                q: 'Como interpreta as crises e os momentos de provação?', 
+                options: [
+                    { t: 'Sinto que Deus me abandonou ou questiono o porquê de estar a acontecer comigo.', v: 1 }, 
+                    { t: 'Entendo que é um teste e luto com as armas da fé para vencer.', v: 2 }, 
+                    { t: 'Vejo como um treino de Deus para gerar maior paciência e capacidade de pastorear outros.', v: 3 }
+                ] 
+            }
+        ];
+
+        let currentStep = 0;
+        let totalScore = 0;
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            if (currentStep < quizQuestions.length) {
+                const question = quizQuestions[currentStep];
+                
+                // Gera os "dots" de progresso
+                let dotsHtml = '';
+                for(let i=0; i < quizQuestions.length; i++) {
+                    let dotColor = i === currentStep ? 'bg-brand-red' : (i < currentStep ? 'bg-brand-dark' : 'bg-brand-dark/20');
+                    dotsHtml += `<div class="w-2 h-2 rounded-full ${dotColor}"></div>`;
+                }
+
+                // Gera as opções de resposta
+                let optionsHtml = '';
+                question.options.forEach(opt => {
+                    optionsHtml += `
+                        <button onclick="handleAnswer(${opt.v})" class="w-full text-left p-5 rounded-xl bg-white hover:bg-brand-red/5 border border-brand-dark/10 hover:border-brand-red/50 transition-all duration-200 group flex items-center justify-between">
+                            <span class="text-brand-dark font-medium">${opt.t}</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-brand-dark/40 group-hover:text-brand-red transition-colors"></i>
+                        </button>
+                    `;
+                });
+
+                quizContainer.innerHTML = `
+                    <div class="fade-in">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-xs font-bold text-brand-red uppercase tracking-wider">Pergunta ${currentStep + 1} de ${quizQuestions.length}</span>
+                            <div class="flex gap-1">${dotsHtml}</div>
+                        </div>
+                        <p class="font-medium text-xl mb-6 text-brand-dark leading-relaxed font-serif">${question.q}</p>
+                        <div class="space-y-3">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons(); // Recarrega os ícones no novo HTML
+            } else {
+                renderResult();
+            }
+        }
+
+        window.handleAnswer = function(value) {
+            totalScore += value;
+            currentStep++;
+            renderQuiz();
+        };
+
+        function renderResult() {
+            let title = '';
+            let desc = '';
+
+            if (totalScore <= 4) {
+                title = 'Fase: Filhinho';
+                desc = 'Deus é o seu Pai! A sua prioridade agora é abraçar a revelação do perdão incondicional em Cristo. Não deixe as falhas paralisarem a sua caminhada; é amado e aceite na família.';
+            } else if (totalScore <= 7) {
+                title = 'Fase: Jovem';
+                desc = 'É forte! Está a desenvolver uma robusta musculatura espiritual através dos testes e batalhas da vida. Continue a vencer o maligno permanecendo firme nas promessas da Palavra.';
+            } else {
+                title = 'Fase: Pai / Mãe Espiritual';
+                desc = 'Maturidade! Tem intimidade profunda com aquele que é desde o princípio. O seu chamado agora é edificar os outros, multiplicar a sua fé e gerar filhos espirituais saudáveis.';
+            }
+
+            quizContainer.innerHTML = `
+                <div class="text-center fade-in py-8">
+                    <div class="w-20 h-20 bg-brand-red/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-brand-red/20">
+                        <i data-lucide="award" class="w-10 h-10 text-brand-red"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-brand-dark/50 uppercase tracking-widest mb-2">A sua fase atual é</h4>
+                    <h3 class="text-3xl font-black text-brand-dark mb-4 font-serif">${title}</h3>
+                    <p class="text-brand-dark/70 leading-relaxed mb-8">${desc}</p>
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-white border border-brand-dark/20 hover:bg-brand-red/5 text-brand-dark rounded-xl transition-colors font-medium text-sm inline-flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Refazer o Teste
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        window.resetQuiz = function() {
+            currentStep = 0;
+            totalScore = 0;
+            renderQuiz();
+        };
+
+        // Inicia o Quiz
+        renderQuiz();
+
+
+        /* =========================================
+           APP 2: MATRIZ DE PLANEAMENTO (Vanilla JS)
+           ========================================= */
+        const planForm = document.getElementById('planning-form');
+        const planResult = document.getElementById('planning-result');
+        const formDesc = document.getElementById('form-desc');
+        const planList = document.getElementById('planning-list');
+        const btnResetPlan = document.getElementById('btn-reset-plan');
+
+        planForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Captura os valores
+            const oque = document.getElementById('input-oque').value;
+            const porque = document.getElementById('input-porque').value;
+            const como = document.getElementById('input-como').value;
+            const quando = document.getElementById('input-quando').value;
+            const quem = document.getElementById('input-quem').value;
+
+            // Preenche a lista
+            planList.innerHTML = `
+                <li><strong class="text-brand-red block mb-1 uppercase text-xs">O Quê:</strong> <span class="text-brand-dark font-medium">${oque}</span></li>
+                <li><strong class="text-brand-red block mb-1 uppercase text-xs">Por Quê:</strong> <span class="text-brand-dark font-medium">${porque}</span></li>
+                <li><strong class="text-brand-red block mb-1 uppercase text-xs">Como:</strong> <span class="text-brand-dark font-medium">${como}</span></li>
+                <li><strong class="text-brand-red block mb-1 uppercase text-xs">Quando:</strong> <span class="text-brand-dark font-medium">${quando}</span></li>
+                <li><strong class="text-brand-red block mb-1 uppercase text-xs">Quem:</strong> <span class="text-brand-dark font-medium">${quem}</span></li>
+            `;
+
+            // Alterna a visualização
+            planForm.classList.add('hidden');
+            formDesc.classList.add('hidden');
+            planResult.classList.remove('hidden');
+        });
+
+        btnResetPlan.addEventListener('click', function() {
+            planForm.reset();
+            planResult.classList.add('hidden');
+            planForm.classList.remove('hidden');
+            formDesc.classList.remove('hidden');
+        });
+
+
+        /* =========================================
+           BOTÃO DE PARTILHA NATIVA (Web Share API)
+           ========================================= */
+        const shareBtn = document.getElementById('share-btn');
+        if (navigator.share) {
+            shareBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.share({
+                        title: 'Ajustando a Rota - CG Guarulhos',
+                        text: 'Dê uma vista de olhos neste estudo incrível sobre identidade, pessoas e planeamento de vida.',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Erro ao partilhar:', err);
+                }
+            });
+        } else {
+            // Se o browser não suportar (ex: alguns desktops), esconde o botão ou muda a função para "Copiar Link"
+            shareBtn.innerHTML = '<i data-lucide="copy" class="w-4 h-4"></i> Copiar Link';
+            lucide.createIcons();
+            shareBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copiado para a área de transferência!');
+            });
+        }
+    </script>
+</body>
+</html>
